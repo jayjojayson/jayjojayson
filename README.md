@@ -145,6 +145,20 @@ I used to build websites with HTML, CSS, and JavaScript – so some programming 
 </tr>
 <tr>
 <td width="40%">
+
+#### 🌤 Flexible Weather Card 
+<a href="https://github.com/jayjojayson/flexible-weather-card">Weather Card with Drag&amp;Drop-Layout-Designer, without YAML</a>  
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
+![Lovelace](https://img.shields.io/badge/Lovelace-Custom%20Card-ff69b4)
+
+</td>
+<td width="60%" align="center">
+<img src="https://github.com/jayjojayson/flexible-weather-card/blob/main/images/weather3d-sunny.png" width="40%"/>
+</td>
+</tr>
+<tr>
+<td width="40%">
   
 #### 🔋 BMS Battery Cells Card  
 <a href="https://github.com/jayjojayson/bms-battery-cells-card">Battery cells visualization</a>  
