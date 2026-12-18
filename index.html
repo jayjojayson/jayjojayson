@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>jayjojayson — Home Assistant Projekte</title>
   <meta name="description" content="Open Source Home Assistant Projekte: Cards, Integrations, Blueprints und ESP-Tools. Getestet & als GUT EMPFUNDEN!">
+  <script>
+    /* Theme vor dem ersten Paint setzen — kein Aufblitzen der falschen Ansicht */
+    (function () {
+      try {
+        var saved = localStorage.getItem('jj-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) { /* localStorage blockiert — Default bleibt Dark */ }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -62,6 +72,60 @@
       --blueprint:
         linear-gradient(rgba(88, 166, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
         linear-gradient(90deg, rgba(88, 166, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px;
+
+      /* Overlays (theme-aware) */
+      --bg-header: rgba(11, 14, 21, 0.85);
+      --bg-overlay: rgba(7, 9, 14, 0.96);
+      --surface-fade: rgba(255, 255, 255, 0.02);
+    }
+
+    /* === LIGHT MODE — html[data-theme="light"] === */
+    html[data-theme="light"] {
+      --bg-deep: #e9edf3;
+      --bg-page: #f4f6fa;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #edf1f8;
+      --border: #d8dfe9;
+      --border-light: #c1ccdb;
+      --text-primary: #17202f;
+      --text-secondary: #45516a;
+      --text-muted: #62708a;
+      --text-dim: #8590a5;
+
+      /* Accents — abgedunkelt für Kontrast auf Hell */
+      --accent-cyan: #0e8f99;
+      --accent-blue: #1f6fd6;
+      --accent-purple: #8449d6;
+      --accent-green: #1f8a37;
+      --accent-orange: #c05f10;
+      --accent-red: #d2372e;
+      --accent-yellow: #96690a;
+      --accent-pink: #d4478f;
+
+      /* Glows — softer im Light */
+      --glow-cyan: rgba(14, 143, 153, 0.13);
+      --glow-blue: rgba(31, 111, 214, 0.13);
+      --glow-purple: rgba(132, 73, 214, 0.13);
+      --glow-green: rgba(31, 138, 55, 0.13);
+      --glow-red: rgba(210, 55, 46, 0.13);
+      --glow-orange: rgba(192, 95, 16, 0.13);
+
+      /* Stamps (light) */
+      --shadow-sm: 2px 2px 0 rgba(23, 32, 47, 0.13);
+      --shadow-md: 4px 4px 0 rgba(23, 32, 47, 0.13);
+      --shadow-lg: 7px 7px 0 rgba(23, 32, 47, 0.15);
+
+      /* Grain + Blueprint (light) */
+      --grain: repeating-linear-gradient(0deg, rgba(23, 32, 47, 0.012) 0 1px, transparent 1px 3px);
+      --blueprint:
+        linear-gradient(rgba(31, 111, 214, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(31, 111, 214, 0.05) 1px, transparent 1px) 0 0 / 28px 28px;
+
+      /* Overlays (light) */
+      --bg-header: rgba(244, 246, 250, 0.85);
+      --bg-overlay: rgba(233, 237, 243, 0.96);
+      --surface-fade: rgba(23, 32, 47, 0.03);
     }
 
     /* === RESET & BASE === */
@@ -129,7 +193,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 14, 21, 0.85);
+      background: var(--bg-header);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid var(--border);
@@ -296,6 +360,37 @@
       border-color: var(--accent-cyan);
       color: var(--accent-cyan);
       box-shadow: 0 0 14px var(--glow-cyan);
+    }
+
+    /* === Theme Toggle Button (Dark/Light) === */
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: var(--r-sm);
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-theme:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: 0 0 14px var(--glow-cyan);
+    }
+    .btn-theme svg { width: 16px; height: 16px; display: block; }
+    .btn-theme .icon-sun { display: none; }
+    html[data-theme="light"] .btn-theme .icon-moon { display: none; }
+    html[data-theme="light"] .btn-theme .icon-sun { display: block; }
+
+    /* Smooth cross-fade while switching themes */
+    html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+      transition: background-color 0.35s ease, background 0.35s ease,
+                  border-color 0.35s ease, color 0.35s ease,
+                  box-shadow 0.35s ease !important;
     }
 
     /* Mobile menu toggle */
@@ -701,7 +796,7 @@
       padding: 2px 8px;
       line-height: 1.5;
       color: var(--text-secondary);
-      background: rgba(255,255,255,0.02);
+      background: var(--surface-fade);
     }
     .badge-lang { color: var(--accent-blue); background: rgba(88, 166, 255, 0.08); }
     .badge-stars { color: var(--accent-yellow); background: rgba(210, 153, 34, 0.08); }
@@ -895,7 +990,7 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(7, 9, 14, 0.96);
+      background: var(--bg-overlay);
       backdrop-filter: blur(20px);
       display: none;
       align-items: center;
@@ -1178,7 +1273,7 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(11, 14, 21, 0.98);
+        background: var(--bg-header);
         backdrop-filter: blur(20px);
         padding: 12px 16px;
         gap: 4px;
@@ -1240,6 +1335,10 @@
           GitHub
         </a>
         <button class="btn-lang" id="langToggle" type="button" aria-label="Language">EN</button>
+        <button class="btn-theme" id="themeToggle" type="button" aria-label="Farbschema wechseln" title="Dark / Light">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
         <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">☰</button>
       </div>
     </div>
@@ -2258,6 +2357,37 @@
         currentLang = currentLang === 'de' ? 'en' : 'de';
         window.__lang = currentLang;
         applyTranslations(currentLang);
+      });
+    }
+
+    // ============ DARK/LIGHT THEME ============
+    const themeBtn = document.getElementById('themeToggle');
+
+    function currentTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+
+    function applyTheme(theme, animate) {
+      if (animate) {
+        document.documentElement.classList.add('theme-anim');
+        setTimeout(() => document.documentElement.classList.remove('theme-anim'), 450);
+      }
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try { localStorage.setItem('jj-theme', theme); } catch (e) {}
+      if (themeBtn) {
+        themeBtn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Zu Dark Mode wechseln');
+        themeBtn.title = theme === 'light' ? 'Light Mode' : 'Dark Mode';
+      }
+    }
+
+    if (themeBtn) {
+      applyTheme(currentTheme(), false); // Beschriftung/Title initial syncen
+      themeBtn.addEventListener('click', () => {
+        applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
       });
     }
   })();
